@@ -1,0 +1,7 @@
+{
+  "_說明": "每件作品的個別設定。key 是 repo 名稱，所有欄位都可以省略。width/height：作品的固定畫面尺寸（px），作品頁會等比例縮放顯示；title/description：覆蓋 repo 的名稱與描述；demo：指定試玩網址；embed：false 則不嵌入；hidden：true 則不顯示在作品集。",
+  "BreezeOnline": {
+    "width": 1080,
+    "height": 1920
+  }
+}

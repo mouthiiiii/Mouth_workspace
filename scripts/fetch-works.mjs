@@ -2,7 +2,7 @@
 // 在 GitHub Actions 內執行時會自動使用 GITHUB_TOKEN 與 GITHUB_REPOSITORY_OWNER。
 // 本機測試：GITHUB_TOKEN=xxx PORTFOLIO_OWNER=你的帳號 node scripts/fetch-works.mjs
 
-import { writeFile, mkdir } from "node:fs/promises";
+import { writeFile, mkdir, readFile } from "node:fs/promises";
 import { dirname } from "node:path";
 
 const TOKEN = process.env.GITHUB_TOKEN;
@@ -119,6 +119,27 @@ for (const w of works) {
   const readme = await rest(`/repos/${owner.login}/${w.name}/readme`, "application/vnd.github.html");
   w.readme = readme ? absolutize(readme, owner.login, w.name) : "";
 }
+
+// 套用 works.config.json 的個別設定
+let config = {};
+try {
+  config = JSON.parse(await readFile("works.config.json", "utf8"));
+} catch (e) {
+  if (e.code !== "ENOENT") throw new Error(`works.config.json 格式錯誤：${e.message}`);
+}
+const configFor = (name) =>
+  config[Object.keys(config).find((k) => k.toLowerCase() === name.toLowerCase())] || {};
+
+for (const w of works) {
+  const c = configFor(w.name);
+  if (c.title) w.title = c.title;
+  if (c.description) w.description = c.description;
+  if (c.demo) w.demo = c.demo;
+  if (c.embed === false) w.embed = false;
+  w.hidden = c.hidden === true;
+  w.size = c.width > 0 && c.height > 0 ? { width: c.width, height: c.height } : null;
+}
+works.splice(0, works.length, ...works.filter((w) => !w.hidden));
 
 works.sort((a, b) => (b.featured - a.featured) || b.updatedAt.localeCompare(a.updatedAt));
 
