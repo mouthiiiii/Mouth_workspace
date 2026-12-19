@@ -43,7 +43,7 @@ export default function WorkPage({ work, ownerName }) {
             ref={frame}
             src={demo}
             title={work.title}
-            allow="fullscreen; autoplay; clipboard-write; gamepad; accelerometer; gyroscope"
+            allow="fullscreen; autoplay; camera; microphone; clipboard-write; gamepad; accelerometer; gyroscope"
             allowFullScreen
             sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-pointer-lock allow-downloads"
           />
