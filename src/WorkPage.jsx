@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { safeUrl } from "./safeUrl.js";
+import Stage from "./Stage.jsx";
 
 export default function WorkPage({ work, ownerName }) {
   const frame = useRef(null);
@@ -11,7 +12,7 @@ export default function WorkPage({ work, ownerName }) {
   }, [work, ownerName]);
 
   function fullscreen() {
-    frame.current?.requestFullscreen?.();
+    frame.current?.fullscreen();
   }
 
   return (
@@ -38,16 +39,7 @@ export default function WorkPage({ work, ownerName }) {
       </header>
 
       {demo && work.embed ? (
-        <div className="stage">
-          <iframe
-            ref={frame}
-            src={demo}
-            title={work.title}
-            allow="fullscreen; autoplay; camera; microphone; clipboard-write; gamepad; accelerometer; gyroscope"
-            allowFullScreen
-            sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-pointer-lock allow-downloads"
-          />
-        </div>
+        <Stage ref={frame} src={demo} title={work.title} size={work.size} />
       ) : demo ? (
         <div className="stage stage-empty">
           <img src={safeUrl(work.image)} alt="" />

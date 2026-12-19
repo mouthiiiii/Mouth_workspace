@@ -19,6 +19,26 @@
 - 都沒有的話，作品頁只顯示封面和 README。
 - 有些網站禁止被嵌入，畫面會一片空白。這時在那個 repo 加上 topic `no-embed`，作品頁就改成「在新分頁開啟」按鈕。
 
+## 作品個別設定（works.config.json）
+
+有些作品需要額外設定，例如固定畫面尺寸的 kiosk 作品。在 `works.config.json` 以 repo 名稱為 key 加入設定：
+
+```json
+{
+  "BreezeOnline": { "width": 1080, "height": 1920 }
+}
+```
+
+| 欄位 | 說明 |
+| --- | --- |
+| `width`、`height` | 作品的固定畫面尺寸（px）。作品頁會用這個尺寸渲染，再等比例縮放到畫面裡，也可以切換「實際大小」 |
+| `title`、`description` | 覆蓋 repo 的名稱與描述 |
+| `demo` | 指定試玩網址 |
+| `embed` | 設成 `false` 就不嵌入，改成「開啟作品」按鈕 |
+| `hidden` | 設成 `true` 就暫時不顯示在作品集 |
+
+改完 push，作品集就會重新部署並套用。
+
 網站每天會自動更新一次。想馬上看到結果：到這個 repo 的 **Actions → 更新並部署作品集 → Run workflow**。
 
 > repo 必須是公開的才會被收錄。
@@ -44,6 +64,8 @@ GITHUB_TOKEN=你的token PORTFOLIO_OWNER=mouthiiiii npm run fetch-works
 | `src/App.jsx` | 頁面主體：標題、分類篩選、作品列表 |
 | `src/WorkCard.jsx` | 單一作品卡片 |
 | `src/WorkPage.jsx` | 作品頁：嵌入試玩、全螢幕、README |
+| `src/Stage.jsx` | 嵌入作品的舞台，負責固定尺寸作品的等比例縮放 |
+| `works.config.json` | 每件作品的個別設定 |
 | `src/useHashRoute.js` | `#/作品名稱` 的頁面切換 |
 | `src/useWorks.js` | 讀取作品資料 |
 | `src/index.css` | 樣式（支援深色模式） |
