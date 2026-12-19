@@ -3,5 +3,9 @@
   "BreezeOnline": {
     "width": 1080,
     "height": 1920
+  },
+  "GameBox": {
+    "width": 1080,
+    "height": 1920
   }
 }
