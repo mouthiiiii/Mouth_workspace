@@ -12,7 +12,7 @@ export default function WorkCard({ work }) {
       <a className="card-link" href={workHref(work.name)}>
         <div className="card-media">
           <img src={safeUrl(work.image)} alt="" loading="lazy" />
-          {work.demo && <span className="play-badge">▶ 可直接試玩</span>}
+          {work.demo && <span className="play-badge">▶ 可直接試用</span>}
         </div>
         <div className="card-body">
           <h2>
