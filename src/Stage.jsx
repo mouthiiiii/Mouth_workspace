@@ -4,10 +4,12 @@ const ALLOW = "fullscreen; autoplay; camera; microphone; clipboard-write; gamepa
 const SANDBOX =
   "allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-pointer-lock allow-downloads";
 
-// 嵌入作品的舞台。
-// - 有設定 size（works.config.json 的 width/height）：iframe 用原始尺寸渲染，再等比例縮放到可用空間
-// - 沒有設定：iframe 直接填滿寬度
-const Stage = forwardRef(function Stage({ src, title, size }, ref) {
+// 沒在 works.config.json 設定 width/height 的作品，預設用 1920×1080 的桌面尺寸
+const DEFAULT_SIZE = { width: 1920, height: 1080 };
+
+// 嵌入作品的舞台：iframe 用作品的原始尺寸渲染，再等比例縮放到可用空間
+const Stage = forwardRef(function Stage({ src, title, size: customSize }, ref) {
+  const size = customSize || DEFAULT_SIZE;
   const box = useRef(null);
   const [avail, setAvail] = useState({ w: 0, h: 0 });
   const [actual, setActual] = useState(false); // 實際大小（不縮放）
@@ -17,7 +19,7 @@ const Stage = forwardRef(function Stage({ src, title, size }, ref) {
   }));
 
   useEffect(() => {
-    if (!size || !box.current) return;
+    if (!box.current) return;
     const measure = () => {
       const el = box.current;
       const isFull = document.fullscreenElement === el;
@@ -38,15 +40,7 @@ const Stage = forwardRef(function Stage({ src, title, size }, ref) {
       document.removeEventListener("fullscreenchange", measure);
       window.removeEventListener("resize", measure);
     };
-  }, [size]);
-
-  if (!size) {
-    return (
-      <div className="stage" ref={box}>
-        <iframe className="stage-fluid" src={src} title={title} allow={ALLOW} allowFullScreen sandbox={SANDBOX} />
-      </div>
-    );
-  }
+  }, [size.width, size.height]);
 
   const fit = avail.w ? Math.min(avail.w / size.width, avail.h / size.height, 1) : 0;
   const scale = actual ? 1 : fit;
