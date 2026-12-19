@@ -11,6 +11,14 @@
 5. 加上 `featured` topic 的作品會排在最前面，並標示「精選」。
 6. 想換預覽圖：到 repo 的 **Settings → General → Social preview** 上傳圖片（建議 1280×640）。
 
+## 嵌入試玩
+
+點作品卡片會打開該作品的專屬頁面（網址像 `#/作品名稱`，可以直接分享），訪客能在頁面裡直接操作作品，下方會顯示該 repo 的 README。
+
+- 試玩用的網址：優先使用 repo 的 **Website** 欄位；沒填的話，如果那個 repo 有開 GitHub Pages，就自動用它的 Pages 網址。
+- 都沒有的話，作品頁只顯示封面和 README。
+- 有些網站禁止被嵌入，畫面會一片空白。這時在那個 repo 加上 topic `no-embed`，作品頁就改成「在新分頁開啟」按鈕。
+
 網站每天會自動更新一次。想馬上看到結果：到這個 repo 的 **Actions → 更新並部署作品集 → Run workflow**。
 
 > repo 必須是公開的才會被收錄。
@@ -35,6 +43,8 @@ GITHUB_TOKEN=你的token PORTFOLIO_OWNER=mouthiiiii npm run fetch-works
 | --- | --- |
 | `src/App.jsx` | 頁面主體：標題、分類篩選、作品列表 |
 | `src/WorkCard.jsx` | 單一作品卡片 |
+| `src/WorkPage.jsx` | 作品頁：嵌入試玩、全螢幕、README |
+| `src/useHashRoute.js` | `#/作品名稱` 的頁面切換 |
 | `src/useWorks.js` | 讀取作品資料 |
 | `src/index.css` | 樣式（支援深色模式） |
 | `public/data/works.json` | 作品資料，部署時由 Actions 自動產生，目前是範例 |
