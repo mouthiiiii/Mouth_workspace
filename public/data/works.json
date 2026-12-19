@@ -11,18 +11,27 @@
     {
       "name": "example-project",
       "title": "example project",
-      "description": "這是一筆範例作品。部署後 Actions 會換成你加上 portfolio topic 的 repo。",
+      "description": "這是一筆範例作品，示範嵌入試玩。部署後 Actions 會換成你加上 portfolio topic 的 repo。",
       "repo": "https://github.com/mouthiiiii",
       "homepage": "",
       "image": "https://opengraph.githubassets.com/1/mouthiiiii/Mouth_workspace",
       "customImage": false,
-      "language": { "name": "JavaScript", "color": "#f1e05a" },
+      "language": {
+        "name": "JavaScript",
+        "color": "#f1e05a"
+      },
       "stars": 0,
       "createdAt": "2026-12-19T00:00:00Z",
       "updatedAt": "2026-12-19T00:00:00Z",
       "archived": false,
       "featured": true,
-      "tags": ["web", "react"]
+      "tags": [
+        "web",
+        "react"
+      ],
+      "embed": true,
+      "demo": "https://mouthiiiii.github.io/Mouth_workspace/",
+      "readme": "<h2>範例 README</h2><p>作品 repo 的 README 會自動顯示在這裡。</p>"
     }
   ]
 }

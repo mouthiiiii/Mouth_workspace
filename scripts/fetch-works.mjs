@@ -11,7 +11,8 @@ const TOPIC = process.env.PORTFOLIO_TOPIC || "portfolio";
 const OUT = process.env.PORTFOLIO_OUT || "public/data/works.json";
 const FEATURED_TOPIC = "featured";
 // 不當成分類顯示的 topic
-const HIDDEN_TOPICS = new Set([TOPIC, FEATURED_TOPIC]);
+const NO_EMBED_TOPIC = "no-embed"; // 網站不允許被嵌入時加這個 topic，作品頁就只顯示「開新分頁」
+const HIDDEN_TOPICS = new Set([TOPIC, FEATURED_TOPIC, NO_EMBED_TOPIC]);
 
 if (!TOKEN || !OWNER) {
   console.error("需要 GITHUB_TOKEN 與 PORTFOLIO_OWNER（或 GITHUB_REPOSITORY_OWNER）");
@@ -79,11 +80,45 @@ do {
       updatedAt: r.pushedAt,
       archived: r.isArchived,
       featured: topics.includes(FEATURED_TOPIC),
+      embed: !topics.includes(NO_EMBED_TOPIC),
       tags: topics.filter((t) => !HIDDEN_TOPICS.has(t)),
     });
   }
   after = data.repositories.pageInfo.hasNextPage ? data.repositories.pageInfo.endCursor : null;
 } while (after);
+
+// 補上每件作品的 demo 網址（Website 欄位優先，沒填就用該 repo 的 GitHub Pages）與 README
+async function rest(path, accept = "application/vnd.github+json") {
+  const res = await fetch(`https://api.github.com${path}`, {
+    headers: { Authorization: `bearer ${TOKEN}`, Accept: accept },
+  });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`${path}: ${res.status}`);
+  return accept.includes("html") ? res.text() : res.json();
+}
+
+function pagesUrl(login, name) {
+  const host = `${login.toLowerCase()}.github.io`;
+  return name.toLowerCase() === host ? `https://${host}/` : `https://${host}/${name}/`;
+}
+
+// README 裡的相對路徑（圖片、連結）改成指向 GitHub 的絕對網址
+function absolutize(html, login, name) {
+  const isRelative = (u) => !/^([a-z][a-z0-9+.-]*:|#|\/\/)/i.test(u);
+  const clean = (u) => u.replace(/^\.?\//, "");
+  return html
+    .replace(/(<img[^>]*?\ssrc=")([^"]+)"/gi, (m, pre, u) =>
+      isRelative(u) ? `${pre}https://raw.githubusercontent.com/${login}/${name}/HEAD/${clean(u)}"` : m)
+    .replace(/(<a[^>]*?\shref=")([^"]+)"/gi, (m, pre, u) =>
+      isRelative(u) ? `${pre}https://github.com/${login}/${name}/blob/HEAD/${clean(u)}"` : m);
+}
+
+for (const w of works) {
+  const info = await rest(`/repos/${owner.login}/${w.name}`);
+  w.demo = w.homepage || (info?.has_pages ? pagesUrl(owner.login, w.name) : "");
+  const readme = await rest(`/repos/${owner.login}/${w.name}/readme`, "application/vnd.github.html");
+  w.readme = readme ? absolutize(readme, owner.login, w.name) : "";
+}
 
 works.sort((a, b) => (b.featured - a.featured) || b.updatedAt.localeCompare(a.updatedAt));
 

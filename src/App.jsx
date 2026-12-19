@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { useWorks } from "./useWorks.js";
 import WorkCard from "./WorkCard.jsx";
+import WorkPage from "./WorkPage.jsx";
+import { useHashRoute } from "./useHashRoute.js";
 
 function initialTag() {
   return new URLSearchParams(location.search).get("tag") || "";
@@ -9,6 +11,7 @@ function initialTag() {
 export default function App() {
   const { loading, error, data } = useWorks();
   const [active, setActive] = useState(initialTag);
+  const route = useHashRoute();
 
   const owner = data?.owner;
   const works = data?.works ?? [];
@@ -22,10 +25,21 @@ export default function App() {
 
   const shown = active ? works.filter((w) => w.tags.includes(active)) : works;
 
+  const ownerName = owner?.name || owner?.login || "作品集";
+  const current = route ? works.find((w) => w.name === route) : null;
+
   useEffect(() => {
-    const name = owner?.name || owner?.login;
-    if (name) document.title = `${name} · 作品集`;
-  }, [owner]);
+    if (!current) document.title = `${ownerName} · 作品集`;
+  }, [ownerName, current]);
+
+  if (current) {
+    return (
+      <>
+        <WorkPage work={current} ownerName={ownerName} />
+        <footer className="site-footer">{ownerName} · 作品集</footer>
+      </>
+    );
+  }
 
   function selectTag(t) {
     setActive(t);
@@ -39,7 +53,7 @@ export default function App() {
       <header className="site-header">
         {owner?.avatar && <img className="avatar" src={owner.avatar} alt="" />}
         <div>
-          <h1>{owner?.name || owner?.login || "作品集"}</h1>
+          <h1><a href="#/">{ownerName}</a></h1>
           {owner?.bio && <p className="bio">{owner.bio}</p>}
         </div>
         {owner?.url && <a className="gh-link" href={owner.url}>GitHub</a>}
