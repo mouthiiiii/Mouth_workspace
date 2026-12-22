@@ -30,11 +30,16 @@ jobs:
         run: npm run fetch-works
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - run: npm run build
-      - uses: actions/configure-pages@v5
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: 建置（Next.js 靜態匯出到 out/）
+        run: npm run build
+        env:
+          # 網站放在 https://帳號.github.io/Mouth_workspace/ 底下，路徑前綴由 Pages 設定提供
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: out
   deploy:
     needs: build
     runs-on: ubuntu-latest

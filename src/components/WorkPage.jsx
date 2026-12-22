@@ -1,15 +1,14 @@
-import { useEffect, useRef } from "react";
-import { safeUrl } from "./safeUrl.js";
+"use client";
+
+import { useRef } from "react";
+import Link from "next/link";
+import { safeUrl } from "../lib/safeUrl.js";
 import Stage from "./Stage.jsx";
 
-export default function WorkPage({ work, ownerName }) {
+export default function WorkPage({ work }) {
   const frame = useRef(null);
   const demo = safeUrl(work.demo);
   const repo = safeUrl(work.repo);
-
-  useEffect(() => {
-    document.title = `${work.title} · ${ownerName}`;
-  }, [work, ownerName]);
 
   function fullscreen() {
     frame.current?.fullscreen();
@@ -17,7 +16,7 @@ export default function WorkPage({ work, ownerName }) {
 
   return (
     <article className="work-page">
-      <a className="back" href="#/">← 回到所有作品</a>
+      <Link className="back" href="/works/">← 回到所有作品</Link>
 
       <header className="work-header">
         <div>
