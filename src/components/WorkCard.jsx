@@ -1,5 +1,5 @@
-import { safeUrl } from "./safeUrl.js";
-import { workHref } from "./useHashRoute.js";
+import Link from "next/link";
+import { safeUrl } from "../lib/safeUrl.js";
 
 export default function WorkCard({ work }) {
   const tags = [...work.tags];
@@ -9,7 +9,7 @@ export default function WorkCard({ work }) {
 
   return (
     <li className="card">
-      <a className="card-link" href={workHref(work.name)}>
+      <Link className="card-link" href={`/works/${encodeURIComponent(work.name)}/`}>
         <div className="card-media">
           <img src={safeUrl(work.image)} alt="" loading="lazy" />
           {work.demo && <span className="play-badge">▶ 可直接試用</span>}
@@ -26,7 +26,7 @@ export default function WorkCard({ work }) {
             </div>
           )}
         </div>
-      </a>
+      </Link>
     </li>
   );
 }

@@ -1,20 +1,17 @@
 {
   "name": "mouth-workspace",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
+    "dev": "next dev",
+    "build": "next build",
+    "preview": "npx serve@latest out",
     "fetch-works": "node scripts/fetch-works.mjs"
   },
   "dependencies": {
+    "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
-  },
-  "devDependencies": {
-    "@vitejs/plugin-react": "^6.3.1",
-    "vite": "^8.4.4"
   }
 }
