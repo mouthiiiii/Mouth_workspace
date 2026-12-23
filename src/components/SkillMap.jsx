@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { safeUrl } from "../lib/safeUrl.js";
 import SkillChart from "./SkillChart.jsx";
+import { track } from "../lib/analytics.js";
 
 // 技術棧地圖：依分類分區，每項技術是一顆泡泡，用得越多越大。
 // 點選泡泡後在旁邊列出用到它的作品；選到的技術記在網址 ?tech=，可以直接分享。
@@ -35,6 +36,7 @@ export default function SkillMap({ skills, works }) {
 
   function select(id) {
     const next = id === selected ? null : id;
+    if (next) track("技術棧-點技術", { tech: next, view });
     setSelected(next);
     const url = new URL(location.href);
     next ? url.searchParams.set("tech", next) : url.searchParams.delete("tech");
@@ -125,7 +127,7 @@ export default function SkillMap({ skills, works }) {
                     const img = safeUrl(w.image);
                     return (
                       <li key={name}>
-                        <Link href={`/works/${encodeURIComponent(name)}/`}>
+                        <Link href={`/works/${encodeURIComponent(name)}/`} onClick={() => track("技術棧-點作品", { tech: shown.id, work: name })}>
                           {img ? <img src={img} alt="" loading="lazy" /> : <span className="skill-works-ph" />}
                           <span>{w.title}</span>
                         </Link>

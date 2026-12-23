@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { safeUrl } from "../lib/safeUrl.js";
+import { track } from "../lib/analytics.js";
 
 const AUTOPLAY_MS = 4000;
 
@@ -98,7 +99,8 @@ export default function RecentCarousel({ works }) {
                     // 剛拖曳完不算點擊
                     if (suppressClick.current) { e.preventDefault(); suppressClick.current = false; return; }
                     // 點到旁邊的卡片就轉過去
-                    if (!isActive) { e.preventDefault(); go(((i - active + n + 1) % n) - 1 || 1); }
+                    if (!isActive) { e.preventDefault(); go(((i - active + n + 1) % n) - 1 || 1); return; }
+                    track("首頁-輪播點作品", { work: w.name });
                   }}
                 >
                   <div className="carousel-media">

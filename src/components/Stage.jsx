@@ -1,6 +1,7 @@
 "use client";
 
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
+import { track } from "../lib/analytics.js";
 
 const ALLOW = "fullscreen; autoplay; camera; microphone; clipboard-write; gamepad; accelerometer; gyroscope";
 const SANDBOX =
@@ -54,7 +55,7 @@ const Stage = forwardRef(function Stage({ src, title, size: customSize }, ref) {
           {size.width} × {size.height}
           {scale > 0 && ` · 縮放 ${Math.round(scale * 100)}%`}
         </span>
-        <button type="button" onClick={() => setActual((v) => !v)}>
+        <button type="button" onClick={() => { if (!actual) track("作品-實際大小", { url: src }); setActual((v) => !v); }}>
           {actual ? "符合畫面" : "實際大小"}
         </button>
       </div>
