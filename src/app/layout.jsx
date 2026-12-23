@@ -1,6 +1,7 @@
 import Sidebar from "../components/Sidebar.jsx";
 import LegacyHashRedirect from "../components/LegacyHashRedirect.jsx";
 import { getWorksData, ownerNameOf } from "../lib/works.js";
+import "../styles/tokens.css";
 import "../index.css";
 
 export async function generateMetadata() {

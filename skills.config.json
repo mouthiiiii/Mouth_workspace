@@ -1,0 +1,5 @@
+{
+  "_說明": "技術棧地圖的手動設定。extra：沒有公開作品、但實際用過的技術（例如工作上的專案），id 用 scripts/tech-catalog.json 裡的 id，清單裡沒有的可以另外寫 name 和 category；note 會顯示在技術旁邊。hidden：不想顯示的技術 id。",
+  "extra": [],
+  "hidden": []
+}

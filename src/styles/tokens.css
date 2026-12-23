@@ -1,0 +1,98 @@
+/* =============================================================
+   設計 token
+   分兩層：
+   1. 原始色票（primitive）：只描述「是什麼顏色」，例如 --primary-500。
+   2. 語意 token（semantic）：描述「用在哪裡」，例如 --color-bg。
+   元件的 CSS 只用語意 token；之後換配色只要改這個檔案。
+   目前的色值是暫定的，Figma 定稿後直接替換數值即可。
+   ============================================================= */
+
+:root {
+  color-scheme: dark;
+
+  /* ---------- 1. 原始色票 ---------- */
+
+  /* primary：品牌主色（深靛藍）。深色階當大面積底色，淺色階當強調、連結 */
+  --primary-50:  #eef0ff;
+  --primary-100: #dde1ff;
+  --primary-200: #bcc3ff;
+  --primary-300: #949ffc;
+  --primary-400: #7079f2;
+  --primary-500: #5558e3;
+  --primary-600: #4441c4;
+  --primary-700: #36339c;
+  --primary-800: #262470;
+  --primary-900: #18174a;
+  --primary-950: #0d0c2b;
+
+  /* neutral：中性灰（略帶藍），用在背景、表面、文字、邊框 */
+  --neutral-0:   #ffffff;
+  --neutral-50:  #f4f5f9;
+  --neutral-100: #e6e8f0;
+  --neutral-200: #cdd1de;
+  --neutral-300: #a8adc0;
+  --neutral-400: #8b92ab;
+  --neutral-500: #5f6580;
+  --neutral-600: #454a62;
+  --neutral-700: #30344a;
+  --neutral-800: #1f2233;
+  --neutral-900: #141624;
+  --neutral-950: #0b0c16;
+  --neutral-1000: #000000;
+
+  /* tint：漸層輔助用的淺色系，只拿來做漸層和光暈，不當文字或底色 */
+  --tint-sky:      #a5d8ff;
+  --tint-lavender: #cdbdff;
+  --tint-pink:     #ffc6e5;
+  --tint-mint:     #b4f1e1;
+
+  /* alpha：半透明黑，用在遮罩和陰影 */
+  --alpha-black-8:  rgb(0 0 0 / .08);
+  --alpha-black-18: rgb(0 0 0 / .18);
+  --alpha-black-40: rgb(0 0 0 / .40);
+  --alpha-black-70: rgb(0 0 0 / .70);
+
+  /* ---------- 2. 語意 token ---------- */
+
+  /* 背景與表面（由深到淺疊起來） */
+  --color-bg:             var(--neutral-950);  /* 頁面底色 */
+  --color-surface:        var(--neutral-900);  /* 卡片、Sidebar、README 區塊 */
+  --color-surface-raised: var(--neutral-800);  /* hover、標籤、程式碼區塊 */
+  --color-border:         var(--neutral-800);  /* 分隔線、卡片外框 */
+  --color-border-strong:  var(--neutral-600);  /* hover 時的外框 */
+
+  /* 文字 */
+  --color-text:         var(--neutral-50);   /* 主要文字 */
+  --color-text-muted:   var(--neutral-400);  /* 次要文字、說明 */
+  --color-text-inverse: var(--neutral-950);  /* 淺色底上的文字 */
+
+  /* 品牌與互動 */
+  --color-accent:       var(--primary-300);  /* 連結、精選標記 */
+  --color-action:       var(--primary-500);  /* 選中的按鈕、主要按鈕底色 */
+  --color-action-hover: var(--primary-400);
+  --color-on-action:    var(--neutral-0);    /* 主要按鈕上的文字 */
+
+  /* 漸層 */
+  --gradient-brand: linear-gradient(120deg, var(--tint-sky), var(--tint-lavender) 50%, var(--tint-pink));
+  --gradient-glow:  radial-gradient(60% 60% at 50% 0%, rgb(205 189 255 / .18), transparent 70%);
+
+  /* 首頁背景：深色底上疊幾團很淡的 tint 光暈。想更亮或更暗，調整百分比即可 */
+  --home-bg-base: linear-gradient(180deg, var(--neutral-950) 0%, var(--primary-950) 55%, var(--neutral-950) 100%);
+  --home-bg-glow:
+    radial-gradient(45% 40% at 85% 8%,  color-mix(in srgb, var(--tint-lavender) 16%, transparent), transparent 70%),
+    radial-gradient(40% 45% at 8% 45%,  color-mix(in srgb, var(--tint-sky) 10%, transparent), transparent 70%),
+    radial-gradient(50% 35% at 60% 100%, color-mix(in srgb, var(--tint-pink) 9%, transparent), transparent 70%);
+
+  /* 嵌入作品 */
+  --color-embed-bg:        var(--neutral-0);     /* iframe 底色，多數作品預設白底 */
+  --color-embed-backdrop:  var(--neutral-1000);  /* 全螢幕時的黑底 */
+
+  /* 遮罩與陰影 */
+  --color-overlay:     var(--alpha-black-70);  /* 圖片上的標籤底 */
+  --shadow-card-hover: 0 8px 24px var(--alpha-black-40);
+  --shadow-stage:      0 8px 32px var(--alpha-black-40);
+
+  /* ---------- 其他 ---------- */
+  --radius: 14px;
+  --sidebar-w: 250px;
+}

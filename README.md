@@ -43,6 +43,21 @@
 
 > repo 必須是公開的才會被收錄。
 
+## 技術棧地圖（/skills/）
+
+部署時 Actions 會讀取這個帳號**所有公開、非 fork 的 repo**，從兩個地方整理出用過的技術，輸出成 `public/data/skills.json`：
+
+- GitHub 統計的程式語言（佔該 repo 3% 以上才算）
+- `package.json` 的依賴，對照 `scripts/tech-catalog.json` 轉成技術名稱和分類；不在清單裡的套件會被忽略
+
+有放進作品集的 repo 會連到作品頁，其他 repo 連到 GitHub。泡泡大小代表用在幾個 repo，不代表熟練度。
+
+| 想做的事 | 改哪裡 |
+| --- | --- |
+| 多收錄一個套件 / 改分類 | `scripts/tech-catalog.json` 加一筆（`match` 填套件名稱） |
+| 補上沒有公開作品的技術（例如工作上用的） | `skills.config.json` 的 `extra`，例如 `{ "id": "mqtt", "note": "工作專案" }` |
+| 隱藏某項技術 | `skills.config.json` 的 `hidden` 加上 id |
+
 ## 本機開發
 
 ```bash
@@ -50,6 +65,7 @@ npm install
 npm run dev        # 開發伺服器 http://localhost:3000，會讀 public/data/works.json 的範例資料
 npm run build      # 靜態匯出到 out/
 npm run preview    # 在本機預覽 out/
+npm run demo-data  # 重新產生假資料（9 件作品＋技術棧），只影響本機
 ```
 
 想在本機抓真實資料：
@@ -70,6 +86,9 @@ GITHUB_TOKEN=你的token PORTFOLIO_OWNER=mouthiiiii npm run fetch-works
 | `src/app/works/[name]/page.jsx` | 作品頁 `/works/作品名稱/`，每件作品各產生一頁 |
 | `src/app/experience/page.jsx` | 經歷 `/experience/` |
 | `src/app/skills/page.jsx` | 技術棧 `/skills/` |
+| `src/components/SkillMap.jsx` | 技術棧地圖：分類泡泡、點選列出作品 |
+| `src/components/RecentCarousel.jsx` | 首頁「最近更新的作品」3D 輪播 |
+| `src/styles/tokens.css` | 設計 token（色票與語意色） |
 | `src/components/Sidebar.jsx` | 左側選單，新增頁面時在 `NAV` 加一筆 |
 | `src/components/WorksList.jsx` | 分類篩選與作品列表 |
 | `src/components/WorkCard.jsx` | 單一作品卡片 |
@@ -79,8 +98,12 @@ GITHUB_TOKEN=你的token PORTFOLIO_OWNER=mouthiiiii npm run fetch-works
 | `src/lib/works.js` | 建置時讀取作品資料 |
 | `src/index.css` | 樣式（支援深色模式） |
 | `works.config.json` | 每件作品的個別設定 |
-| `public/data/works.json` | 作品資料，部署時由 Actions 自動產生，目前是範例 |
-| `scripts/fetch-works.mjs` | 透過 GitHub API 抓取帶有 `portfolio` topic 的 repo |
+| `public/data/works.json` | 作品資料，部署時由 Actions 自動產生，目前是假資料 |
+| `scripts/fetch-works.mjs` | 透過 GitHub API 抓取帶有 `portfolio` topic 的 repo，並整理技術棧 |
+| `scripts/skills.mjs`、`scripts/tech-catalog.json` | 技術棧的判斷邏輯與技術清單 |
+| `scripts/make-demo-data.mjs` | 產生本機用的假資料 |
+| `skills.config.json` | 技術棧的手動補充與隱藏 |
+| `public/data/skills.json` | 技術棧資料，部署時自動產生，目前是假資料 |
 | `next.config.mjs` | 靜態匯出設定（GitHub Pages 只能放靜態檔案） |
 | `.github/workflows/deploy.yml` | 每天、每次 push、或手動觸發時重新抓取、建置並部署 |
 

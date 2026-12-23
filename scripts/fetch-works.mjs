@@ -1,14 +1,17 @@
 // 抓取帳號下所有帶有 `portfolio` topic 的公開 repo，輸出成 public/data/works.json。
+// 同時從所有公開 repo 的語言統計與 package.json 整理出技術棧，輸出成 public/data/skills.json。
 // 在 GitHub Actions 內執行時會自動使用 GITHUB_TOKEN 與 GITHUB_REPOSITORY_OWNER。
 // 本機測試：GITHUB_TOKEN=xxx PORTFOLIO_OWNER=你的帳號 node scripts/fetch-works.mjs
 
 import { writeFile, mkdir, readFile } from "node:fs/promises";
 import { dirname } from "node:path";
+import { buildSkills, languageShares, loadCatalog } from "./skills.mjs";
 
 const TOKEN = process.env.GITHUB_TOKEN;
 const OWNER = process.env.PORTFOLIO_OWNER || process.env.GITHUB_REPOSITORY_OWNER;
 const TOPIC = process.env.PORTFOLIO_TOPIC || "portfolio";
 const OUT = process.env.PORTFOLIO_OUT || "public/data/works.json";
+const SKILLS_OUT = process.env.SKILLS_OUT || "public/data/skills.json";
 const FEATURED_TOPIC = "featured";
 // 不當成分類顯示的 topic
 const NO_EMBED_TOPIC = "no-embed"; // 網站不允許被嵌入時加這個 topic，作品頁就只顯示「開新分頁」
@@ -39,7 +42,11 @@ query($login: String!, $after: String) {
         createdAt
         pushedAt
         isArchived
+        isFork
         primaryLanguage { name color }
+        languages(first: 10, orderBy: {field: SIZE, direction: DESC}) { edges { size node { name color } } }
+        packageJson: object(expression: "HEAD:package.json") { ... on Blob { text } }
+        workflows: object(expression: "HEAD:.github/workflows") { ... on Tree { entries { name } } }
         repositoryTopics(first: 20) { nodes { topic { name } } }
       }
     }
@@ -60,10 +67,20 @@ async function gql(variables) {
 let after = null;
 let owner = null;
 const works = [];
+const allRepos = []; // 技術棧用：所有公開、非 fork 的 repo
 do {
   const data = await gql({ login: OWNER, after });
   owner ??= data;
   for (const r of data.repositories.nodes) {
+    if (!r.isFork) {
+      allRepos.push({
+        name: r.name,
+        url: r.url,
+        languages: r.languages.edges.map((e) => ({ name: e.node.name, color: e.node.color, size: e.size })),
+        packageJson: r.packageJson?.text ?? null,
+        hasWorkflows: (r.workflows?.entries?.length ?? 0) > 0,
+      });
+    }
     const topics = r.repositoryTopics.nodes.map((n) => n.topic.name);
     if (!topics.includes(TOPIC)) continue;
     works.push({
@@ -143,6 +160,13 @@ works.splice(0, works.length, ...works.filter((w) => !w.hidden));
 
 works.sort((a, b) => (b.featured - a.featured) || b.updatedAt.localeCompare(a.updatedAt));
 
+// 技術棧
+const { skills, techByRepo } = await buildSkills(allRepos, works.map((w) => w.name), await loadCatalog());
+for (const w of works) {
+  w.tech = techByRepo[w.name] || [];
+  w.languages = languageShares(allRepos.find((r) => r.name === w.name)?.languages || []);
+}
+
 const out = {
   generatedAt: new Date().toISOString(),
   owner: {
@@ -158,3 +182,7 @@ const out = {
 await mkdir(dirname(OUT), { recursive: true });
 await writeFile(OUT, JSON.stringify(out, null, 2) + "\n");
 console.log(`已輸出 ${works.length} 件作品到 ${OUT}`);
+
+await mkdir(dirname(SKILLS_OUT), { recursive: true });
+await writeFile(SKILLS_OUT, JSON.stringify(skills, null, 2) + "\n");
+console.log(`已從 ${allRepos.length} 個 repo 整理出 ${skills.techs.length} 項技術到 ${SKILLS_OUT}`);

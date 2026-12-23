@@ -1,37 +1,469 @@
 {
-  "generatedAt": "2026-12-19T00:00:00.000Z",
+  "generatedAt": "2026-12-23T00:00:00.000Z",
   "owner": {
     "login": "mouthiiiii",
     "name": "Mouth",
-    "bio": "範例資料：部署後會換成 GitHub 上的真實資料",
+    "bio": "範例資料：本機開發用的 9 個假專案，部署後會換成 GitHub 上的真實作品",
     "avatar": "https://github.com/mouthiiiii.png",
     "url": "https://github.com/mouthiiiii"
   },
   "works": [
     {
-      "name": "example-project",
-      "title": "example project",
-      "description": "這是一筆範例作品，示範嵌入試玩。部署後 Actions 會換成你加上 portfolio topic 的 repo。",
+      "name": "nebula-dashboard",
+      "title": "Nebula Dashboard",
+      "description": "即時資料儀表板，WebSocket 推播、可拖拉排版的圖表元件。",
       "repo": "https://github.com/mouthiiiii",
       "homepage": "",
-      "image": "https://opengraph.githubassets.com/1/mouthiiiii/Mouth_workspace",
-      "customImage": false,
+      "image": "/demo/nebula-dashboard.svg",
+      "customImage": true,
+      "language": {
+        "name": "TypeScript",
+        "color": "#3178c6"
+      },
+      "stars": 0,
+      "createdAt": "2026-10-23T00:00:00Z",
+      "updatedAt": "2026-12-22T00:00:00Z",
+      "archived": false,
+      "featured": true,
+      "tags": [
+        "dashboard",
+        "web"
+      ],
+      "embed": false,
+      "demo": "",
+      "readme": "<h2>Nebula Dashboard</h2><p>這是本機開發用的假專案，部署時 Actions 會換成真實作品。</p><h3>功能</h3><ul><li>即時資料儀表板，WebSocket 推播、可拖拉排版的圖表元件。</li></ul>",
+      "tech": [
+        "typescript",
+        "scss",
+        "vue",
+        "vite",
+        "pinia",
+        "vue-router",
+        "echarts",
+        "axios",
+        "socketio",
+        "vitest",
+        "github-actions",
+        "eslint"
+      ],
+      "languages": [
+        {
+          "name": "TypeScript",
+          "color": "#3178c6",
+          "share": 68
+        },
+        {
+          "name": "Vue",
+          "color": "#41b883",
+          "share": 22
+        },
+        {
+          "name": "SCSS",
+          "color": "#c6538c",
+          "share": 8
+        },
+        {
+          "name": "其他",
+          "color": null,
+          "share": 2
+        }
+      ]
+    },
+    {
+      "name": "kiosk-wayfinder",
+      "title": "Kiosk Wayfinder",
+      "description": "直立式導覽機台介面（1080×1920），樓層地圖與店家搜尋。",
+      "repo": "https://github.com/mouthiiiii",
+      "homepage": "",
+      "image": "/demo/kiosk-wayfinder.svg",
+      "customImage": true,
+      "language": {
+        "name": "Vue",
+        "color": "#41b883"
+      },
+      "stars": 0,
+      "createdAt": "2026-10-20T00:00:00Z",
+      "updatedAt": "2026-12-19T00:00:00Z",
+      "archived": false,
+      "featured": true,
+      "tags": [
+        "kiosk",
+        "web"
+      ],
+      "embed": false,
+      "demo": "",
+      "readme": "<h2>Kiosk Wayfinder</h2><p>這是本機開發用的假專案，部署時 Actions 會換成真實作品。</p><h3>功能</h3><ul><li>直立式導覽機台介面（1080×1920），樓層地圖與店家搜尋。</li></ul>",
+      "tech": [
+        "javascript",
+        "scss",
+        "vue",
+        "vite",
+        "pinia",
+        "vue-router",
+        "leaflet",
+        "gsap",
+        "axios",
+        "i18n",
+        "github-actions"
+      ],
+      "languages": [
+        {
+          "name": "Vue",
+          "color": "#41b883",
+          "share": 55
+        },
+        {
+          "name": "JavaScript",
+          "color": "#f1e05a",
+          "share": 35
+        },
+        {
+          "name": "SCSS",
+          "color": "#c6538c",
+          "share": 10
+        }
+      ]
+    },
+    {
+      "name": "pixel-runner",
+      "title": "Pixel Runner",
+      "description": "像素風橫向跑酷小遊戲，支援鍵盤與觸控操作，排行榜存在瀏覽器。",
+      "repo": "https://github.com/mouthiiiii",
+      "homepage": "",
+      "image": "/demo/pixel-runner.svg",
+      "customImage": true,
       "language": {
         "name": "JavaScript",
         "color": "#f1e05a"
       },
       "stars": 0,
-      "createdAt": "2026-12-19T00:00:00Z",
-      "updatedAt": "2026-12-19T00:00:00Z",
+      "createdAt": "2026-10-22T00:00:00Z",
+      "updatedAt": "2026-12-21T00:00:00Z",
       "archived": false,
-      "featured": true,
+      "featured": false,
       "tags": [
-        "web",
-        "react"
+        "game",
+        "web"
       ],
-      "embed": true,
-      "demo": "https://mouthiiiii.github.io/Mouth_workspace/",
-      "readme": "<h2>範例 README</h2><p>作品 repo 的 README 會自動顯示在這裡。</p>"
+      "embed": false,
+      "demo": "",
+      "readme": "<h2>Pixel Runner</h2><p>這是本機開發用的假專案，部署時 Actions 會換成真實作品。</p><h3>功能</h3><ul><li>像素風橫向跑酷小遊戲，支援鍵盤與觸控操作，排行榜存在瀏覽器。</li></ul>",
+      "tech": [
+        "javascript",
+        "html",
+        "css",
+        "vite",
+        "phaser",
+        "github-actions",
+        "eslint"
+      ],
+      "languages": [
+        {
+          "name": "JavaScript",
+          "color": "#f1e05a",
+          "share": 85
+        },
+        {
+          "name": "HTML",
+          "color": "#e34c26",
+          "share": 10
+        },
+        {
+          "name": "CSS",
+          "color": "#663399",
+          "share": 5
+        }
+      ]
+    },
+    {
+      "name": "habit-tracker",
+      "title": "Habit Tracker",
+      "description": "習慣養成 App 原型，連續天數、提醒與週報表。",
+      "repo": "https://github.com/mouthiiiii",
+      "homepage": "",
+      "image": "/demo/habit-tracker.svg",
+      "customImage": true,
+      "language": {
+        "name": "JavaScript",
+        "color": "#f1e05a"
+      },
+      "stars": 0,
+      "createdAt": "2026-10-18T00:00:00Z",
+      "updatedAt": "2026-12-17T00:00:00Z",
+      "archived": false,
+      "featured": false,
+      "tags": [
+        "mobile",
+        "web"
+      ],
+      "embed": false,
+      "demo": "",
+      "readme": "<h2>Habit Tracker</h2><p>這是本機開發用的假專案，部署時 Actions 會換成真實作品。</p><h3>功能</h3><ul><li>習慣養成 App 原型，連續天數、提醒與週報表。</li></ul>",
+      "tech": [
+        "javascript",
+        "css",
+        "react",
+        "vite",
+        "zustand",
+        "chartjs",
+        "dayjs",
+        "github-actions",
+        "pwa"
+      ],
+      "languages": [
+        {
+          "name": "JavaScript",
+          "color": "#f1e05a",
+          "share": 80
+        },
+        {
+          "name": "CSS",
+          "color": "#663399",
+          "share": 20
+        }
+      ]
+    },
+    {
+      "name": "chat-ui-kit",
+      "title": "Chat UI Kit",
+      "description": "可重複使用的聊天介面元件庫：訊息泡泡、輸入框、檔案預覽。",
+      "repo": "https://github.com/mouthiiiii",
+      "homepage": "",
+      "image": "/demo/chat-ui-kit.svg",
+      "customImage": true,
+      "language": {
+        "name": "TypeScript",
+        "color": "#3178c6"
+      },
+      "stars": 0,
+      "createdAt": "2026-10-15T00:00:00Z",
+      "updatedAt": "2026-12-14T00:00:00Z",
+      "archived": false,
+      "featured": false,
+      "tags": [
+        "design",
+        "web"
+      ],
+      "embed": false,
+      "demo": "",
+      "readme": "<h2>Chat UI Kit</h2><p>這是本機開發用的假專案，部署時 Actions 會換成真實作品。</p><h3>功能</h3><ul><li>可重複使用的聊天介面元件庫：訊息泡泡、輸入框、檔案預覽。</li></ul>",
+      "tech": [
+        "typescript",
+        "css",
+        "react",
+        "vite",
+        "tailwind",
+        "postcss",
+        "framer-motion",
+        "vitest",
+        "playwright",
+        "github-actions",
+        "prettier"
+      ],
+      "languages": [
+        {
+          "name": "TypeScript",
+          "color": "#3178c6",
+          "share": 75
+        },
+        {
+          "name": "CSS",
+          "color": "#663399",
+          "share": 25
+        }
+      ]
+    },
+    {
+      "name": "weather-glass",
+      "title": "Weather Glass",
+      "description": "玻璃擬態風格的天氣卡片，依時段自動切換背景。",
+      "repo": "https://github.com/mouthiiiii",
+      "homepage": "",
+      "image": "/demo/weather-glass.svg",
+      "customImage": true,
+      "language": {
+        "name": "JavaScript",
+        "color": "#f1e05a"
+      },
+      "stars": 0,
+      "createdAt": "2026-10-11T00:00:00Z",
+      "updatedAt": "2026-12-10T00:00:00Z",
+      "archived": false,
+      "featured": false,
+      "tags": [
+        "web"
+      ],
+      "embed": false,
+      "demo": "",
+      "readme": "<h2>Weather Glass</h2><p>這是本機開發用的假專案，部署時 Actions 會換成真實作品。</p><h3>功能</h3><ul><li>玻璃擬態風格的天氣卡片，依時段自動切換背景。</li></ul>",
+      "tech": [
+        "javascript",
+        "html",
+        "css",
+        "vue",
+        "vite",
+        "axios",
+        "vueuse",
+        "dayjs",
+        "github-actions"
+      ],
+      "languages": [
+        {
+          "name": "JavaScript",
+          "color": "#f1e05a",
+          "share": 60
+        },
+        {
+          "name": "CSS",
+          "color": "#663399",
+          "share": 30
+        },
+        {
+          "name": "HTML",
+          "color": "#e34c26",
+          "share": 10
+        }
+      ]
+    },
+    {
+      "name": "design-tokens-lab",
+      "title": "Design Tokens Lab",
+      "description": "Figma 變數同步成 CSS token 的實驗專案，含色彩對比檢查。",
+      "repo": "https://github.com/mouthiiiii",
+      "homepage": "",
+      "image": "/demo/design-tokens-lab.svg",
+      "customImage": true,
+      "language": {
+        "name": "CSS",
+        "color": "#663399"
+      },
+      "stars": 0,
+      "createdAt": "2026-10-06T00:00:00Z",
+      "updatedAt": "2026-12-05T00:00:00Z",
+      "archived": false,
+      "featured": false,
+      "tags": [
+        "design"
+      ],
+      "embed": false,
+      "demo": "",
+      "readme": "<h2>Design Tokens Lab</h2><p>這是本機開發用的假專案，部署時 Actions 會換成真實作品。</p><h3>功能</h3><ul><li>Figma 變數同步成 CSS token 的實驗專案，含色彩對比檢查。</li></ul>",
+      "tech": [
+        "typescript",
+        "css",
+        "postcss",
+        "vitest",
+        "github-actions"
+      ],
+      "languages": [
+        {
+          "name": "CSS",
+          "color": "#663399",
+          "share": 55
+        },
+        {
+          "name": "TypeScript",
+          "color": "#3178c6",
+          "share": 45
+        }
+      ]
+    },
+    {
+      "name": "ar-showroom",
+      "title": "AR Showroom",
+      "description": "WebXR 商品展示，手機掃描桌面即可擺放 3D 模型。",
+      "repo": "https://github.com/mouthiiiii",
+      "homepage": "",
+      "image": "/demo/ar-showroom.svg",
+      "customImage": true,
+      "language": {
+        "name": "JavaScript",
+        "color": "#f1e05a"
+      },
+      "stars": 0,
+      "createdAt": "2026-09-29T00:00:00Z",
+      "updatedAt": "2026-11-28T00:00:00Z",
+      "archived": false,
+      "featured": false,
+      "tags": [
+        "3d",
+        "web"
+      ],
+      "embed": false,
+      "demo": "",
+      "readme": "<h2>AR Showroom</h2><p>這是本機開發用的假專案，部署時 Actions 會換成真實作品。</p><h3>功能</h3><ul><li>WebXR 商品展示，手機掃描桌面即可擺放 3D 模型。</li></ul>",
+      "tech": [
+        "javascript",
+        "html",
+        "vite",
+        "threejs",
+        "gsap",
+        "github-actions"
+      ],
+      "languages": [
+        {
+          "name": "JavaScript",
+          "color": "#f1e05a",
+          "share": 90
+        },
+        {
+          "name": "HTML",
+          "color": "#e34c26",
+          "share": 10
+        }
+      ]
+    },
+    {
+      "name": "markdown-notes",
+      "title": "Markdown Notes",
+      "description": "離線可用的 Markdown 筆記，支援標籤與全文搜尋。",
+      "repo": "https://github.com/mouthiiiii",
+      "homepage": "",
+      "image": "/demo/markdown-notes.svg",
+      "customImage": true,
+      "language": {
+        "name": "Vue",
+        "color": "#41b883"
+      },
+      "stars": 0,
+      "createdAt": "2026-09-21T00:00:00Z",
+      "updatedAt": "2026-11-20T00:00:00Z",
+      "archived": false,
+      "featured": false,
+      "tags": [
+        "web"
+      ],
+      "embed": false,
+      "demo": "",
+      "readme": "<h2>Markdown Notes</h2><p>這是本機開發用的假專案，部署時 Actions 會換成真實作品。</p><h3>功能</h3><ul><li>離線可用的 Markdown 筆記，支援標籤與全文搜尋。</li></ul>",
+      "tech": [
+        "typescript",
+        "css",
+        "vue",
+        "vite",
+        "pinia",
+        "element-plus",
+        "vitest",
+        "github-actions",
+        "pwa"
+      ],
+      "languages": [
+        {
+          "name": "Vue",
+          "color": "#41b883",
+          "share": 50
+        },
+        {
+          "name": "TypeScript",
+          "color": "#3178c6",
+          "share": 40
+        },
+        {
+          "name": "CSS",
+          "color": "#663399",
+          "share": 10
+        }
+      ]
     }
   ]
 }
