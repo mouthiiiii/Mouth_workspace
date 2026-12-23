@@ -1,7 +1,10 @@
+"use client";
+
 import Link from "next/link";
+import { track } from "../lib/analytics.js";
 
 // 作品頁的「技術組成」：上面是程式語言比例長條，下面是依分類排好的技術標籤（連到技術棧頁）。
-export default function TechComposition({ languages, groups }) {
+export default function TechComposition({ work, languages, groups }) {
   if (languages.length === 0 && groups.length === 0) return null;
 
   return (
@@ -40,7 +43,12 @@ export default function TechComposition({ languages, groups }) {
               <dt>{g.category}</dt>
               <dd>
                 {g.techs.map((t) => (
-                  <Link key={t.id} href={`/skills/?tech=${encodeURIComponent(t.id)}`} className="tech-chip">
+                  <Link
+                    key={t.id}
+                    href={`/skills/?tech=${encodeURIComponent(t.id)}`}
+                    className="tech-chip"
+                    onClick={() => track("作品-點技術標籤", { work, tech: t.id })}
+                  >
                     {t.name}
                   </Link>
                 ))}
