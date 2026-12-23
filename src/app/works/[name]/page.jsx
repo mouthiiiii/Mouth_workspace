@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import WorkPage from "../../../components/WorkPage.jsx";
-import { getWork, getWorksData } from "../../../lib/works.js";
+import { getSkillsData, getWork, getWorksData } from "../../../lib/works.js";
 import { safeUrl } from "../../../lib/safeUrl.js";
 
 // 建置時為每件作品各產生一個 HTML 頁面：/works/作品名稱/
@@ -16,7 +16,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const work = await getWork(decodeURIComponent((await params).name));
   if (!work) return {};
-  const image = safeUrl(work.image);
+  const image = /^https?:/.test(work.image || "") ? safeUrl(work.image) : ""; // 分享預覽圖需要完整網址
   return {
     title: work.title,
     description: work.description || undefined,
@@ -31,5 +31,16 @@ export async function generateMetadata({ params }) {
 export default async function WorkDetail({ params }) {
   const work = await getWork(decodeURIComponent((await params).name));
   if (!work) notFound();
-  return <WorkPage work={work} />;
+
+  // 技術組成：把技術 id 換成名稱，依技術棧的分類順序分組
+  const skills = await getSkillsData();
+  const byId = Object.fromEntries(skills.techs.map((t) => [t.id, t]));
+  const groups = skills.categories
+    .map((category) => ({
+      category,
+      techs: (work.tech || []).filter((id) => byId[id]?.category === category).map((id) => ({ id, name: byId[id].name })),
+    }))
+    .filter((g) => g.techs.length > 0);
+
+  return <WorkPage work={work} techGroups={groups} />;
 }

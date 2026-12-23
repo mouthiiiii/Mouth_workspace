@@ -4,8 +4,9 @@ import { useRef } from "react";
 import Link from "next/link";
 import { safeUrl } from "../lib/safeUrl.js";
 import Stage from "./Stage.jsx";
+import TechComposition from "./TechComposition.jsx";
 
-export default function WorkPage({ work }) {
+export default function WorkPage({ work, techGroups = [] }) {
   const frame = useRef(null);
   const demo = safeUrl(work.demo);
   const repo = safeUrl(work.repo);
@@ -50,6 +51,8 @@ export default function WorkPage({ work }) {
           <p>這件作品還沒有可以線上試玩的版本。</p>
         </div>
       )}
+
+      <TechComposition languages={work.languages || []} groups={techGroups} />
 
       {work.readme && (
         <section className="readme" dangerouslySetInnerHTML={{ __html: work.readme }} />

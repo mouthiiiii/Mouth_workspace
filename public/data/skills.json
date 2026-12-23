@@ -1,0 +1,548 @@
+{
+  "generatedAt": "2026-12-23T00:00:00.000Z",
+  "repoCount": 12,
+  "categories": [
+    "語言",
+    "框架",
+    "建置工具",
+    "狀態管理與路由",
+    "UI 與樣式",
+    "資料視覺化",
+    "3D 與動畫",
+    "網路與資料",
+    "測試",
+    "後端與雲端",
+    "開發工具"
+  ],
+  "techs": [
+    {
+      "id": "github-actions",
+      "name": "GitHub Actions",
+      "category": "後端與雲端",
+      "color": null,
+      "works": [
+        "nebula-dashboard",
+        "pixel-runner",
+        "kiosk-wayfinder",
+        "habit-tracker",
+        "chat-ui-kit",
+        "weather-glass",
+        "design-tokens-lab",
+        "ar-showroom",
+        "markdown-notes"
+      ],
+      "repos": [],
+      "note": "",
+      "count": 9
+    },
+    {
+      "id": "vite",
+      "name": "Vite",
+      "category": "建置工具",
+      "color": null,
+      "works": [
+        "nebula-dashboard",
+        "pixel-runner",
+        "kiosk-wayfinder",
+        "habit-tracker",
+        "chat-ui-kit",
+        "weather-glass",
+        "ar-showroom",
+        "markdown-notes"
+      ],
+      "repos": [
+        {
+          "name": "vue-starter",
+          "url": "https://github.com/mouthiiiii"
+        }
+      ],
+      "note": "",
+      "count": 9
+    },
+    {
+      "id": "css",
+      "name": "CSS",
+      "category": "語言",
+      "color": "#663399",
+      "works": [
+        "pixel-runner",
+        "habit-tracker",
+        "chat-ui-kit",
+        "weather-glass",
+        "design-tokens-lab",
+        "markdown-notes"
+      ],
+      "repos": [],
+      "note": "",
+      "count": 6
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "category": "語言",
+      "color": "#f1e05a",
+      "works": [
+        "pixel-runner",
+        "kiosk-wayfinder",
+        "habit-tracker",
+        "weather-glass",
+        "ar-showroom"
+      ],
+      "repos": [
+        {
+          "name": "dotfiles",
+          "url": "https://github.com/mouthiiiii"
+        }
+      ],
+      "note": "",
+      "count": 6
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "category": "語言",
+      "color": "#3178c6",
+      "works": [
+        "nebula-dashboard",
+        "chat-ui-kit",
+        "design-tokens-lab",
+        "markdown-notes"
+      ],
+      "repos": [
+        {
+          "name": "vue-starter",
+          "url": "https://github.com/mouthiiiii"
+        }
+      ],
+      "note": "",
+      "count": 5
+    },
+    {
+      "id": "vue",
+      "name": "Vue",
+      "category": "框架",
+      "color": "#41b883",
+      "works": [
+        "nebula-dashboard",
+        "kiosk-wayfinder",
+        "weather-glass",
+        "markdown-notes"
+      ],
+      "repos": [
+        {
+          "name": "vue-starter",
+          "url": "https://github.com/mouthiiiii"
+        }
+      ],
+      "note": "",
+      "count": 5
+    },
+    {
+      "id": "eslint",
+      "name": "ESLint",
+      "category": "開發工具",
+      "color": null,
+      "works": [
+        "nebula-dashboard",
+        "pixel-runner"
+      ],
+      "repos": [
+        {
+          "name": "dotfiles",
+          "url": "https://github.com/mouthiiiii"
+        },
+        {
+          "name": "vue-starter",
+          "url": "https://github.com/mouthiiiii"
+        }
+      ],
+      "note": "",
+      "count": 4
+    },
+    {
+      "id": "pinia",
+      "name": "Pinia",
+      "category": "狀態管理與路由",
+      "color": null,
+      "works": [
+        "nebula-dashboard",
+        "kiosk-wayfinder",
+        "markdown-notes"
+      ],
+      "repos": [
+        {
+          "name": "vue-starter",
+          "url": "https://github.com/mouthiiiii"
+        }
+      ],
+      "note": "",
+      "count": 4
+    },
+    {
+      "id": "vitest",
+      "name": "Vitest",
+      "category": "測試",
+      "color": null,
+      "works": [
+        "nebula-dashboard",
+        "chat-ui-kit",
+        "design-tokens-lab",
+        "markdown-notes"
+      ],
+      "repos": [],
+      "note": "",
+      "count": 4
+    },
+    {
+      "id": "axios",
+      "name": "Axios",
+      "category": "網路與資料",
+      "color": null,
+      "works": [
+        "nebula-dashboard",
+        "kiosk-wayfinder",
+        "weather-glass"
+      ],
+      "repos": [],
+      "note": "",
+      "count": 3
+    },
+    {
+      "id": "html",
+      "name": "HTML",
+      "category": "語言",
+      "color": "#e34c26",
+      "works": [
+        "pixel-runner",
+        "weather-glass",
+        "ar-showroom"
+      ],
+      "repos": [],
+      "note": "",
+      "count": 3
+    },
+    {
+      "id": "prettier",
+      "name": "Prettier",
+      "category": "開發工具",
+      "color": null,
+      "works": [
+        "chat-ui-kit"
+      ],
+      "repos": [
+        {
+          "name": "dotfiles",
+          "url": "https://github.com/mouthiiiii"
+        },
+        {
+          "name": "vue-starter",
+          "url": "https://github.com/mouthiiiii"
+        }
+      ],
+      "note": "",
+      "count": 3
+    },
+    {
+      "id": "vue-router",
+      "name": "Vue Router",
+      "category": "狀態管理與路由",
+      "color": null,
+      "works": [
+        "nebula-dashboard",
+        "kiosk-wayfinder"
+      ],
+      "repos": [
+        {
+          "name": "vue-starter",
+          "url": "https://github.com/mouthiiiii"
+        }
+      ],
+      "note": "",
+      "count": 3
+    },
+    {
+      "id": "dayjs",
+      "name": "Day.js",
+      "category": "網路與資料",
+      "color": null,
+      "works": [
+        "habit-tracker",
+        "weather-glass"
+      ],
+      "repos": [],
+      "note": "",
+      "count": 2
+    },
+    {
+      "id": "gsap",
+      "name": "GSAP",
+      "category": "3D 與動畫",
+      "color": null,
+      "works": [
+        "kiosk-wayfinder",
+        "ar-showroom"
+      ],
+      "repos": [],
+      "note": "",
+      "count": 2
+    },
+    {
+      "id": "postcss",
+      "name": "PostCSS",
+      "category": "UI 與樣式",
+      "color": null,
+      "works": [
+        "chat-ui-kit",
+        "design-tokens-lab"
+      ],
+      "repos": [],
+      "note": "",
+      "count": 2
+    },
+    {
+      "id": "pwa",
+      "name": "PWA",
+      "category": "開發工具",
+      "color": null,
+      "works": [
+        "habit-tracker",
+        "markdown-notes"
+      ],
+      "repos": [],
+      "note": "",
+      "count": 2
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "category": "框架",
+      "color": null,
+      "works": [
+        "habit-tracker",
+        "chat-ui-kit"
+      ],
+      "repos": [],
+      "note": "",
+      "count": 2
+    },
+    {
+      "id": "scss",
+      "name": "Sass / SCSS",
+      "category": "語言",
+      "color": "#c6538c",
+      "works": [
+        "nebula-dashboard",
+        "kiosk-wayfinder"
+      ],
+      "repos": [],
+      "note": "",
+      "count": 2
+    },
+    {
+      "id": "chartjs",
+      "name": "Chart.js",
+      "category": "資料視覺化",
+      "color": null,
+      "works": [
+        "habit-tracker"
+      ],
+      "repos": [],
+      "note": "",
+      "count": 1
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "category": "後端與雲端",
+      "color": "#384d54",
+      "works": [],
+      "repos": [
+        {
+          "name": "api-playground",
+          "url": "https://github.com/mouthiiiii"
+        }
+      ],
+      "note": "",
+      "count": 1
+    },
+    {
+      "id": "echarts",
+      "name": "ECharts",
+      "category": "資料視覺化",
+      "color": null,
+      "works": [
+        "nebula-dashboard"
+      ],
+      "repos": [],
+      "note": "",
+      "count": 1
+    },
+    {
+      "id": "element-plus",
+      "name": "Element Plus",
+      "category": "UI 與樣式",
+      "color": null,
+      "works": [
+        "markdown-notes"
+      ],
+      "repos": [],
+      "note": "",
+      "count": 1
+    },
+    {
+      "id": "i18n",
+      "name": "i18n",
+      "category": "網路與資料",
+      "color": null,
+      "works": [
+        "kiosk-wayfinder"
+      ],
+      "repos": [],
+      "note": "",
+      "count": 1
+    },
+    {
+      "id": "leaflet",
+      "name": "Leaflet",
+      "category": "資料視覺化",
+      "color": null,
+      "works": [
+        "kiosk-wayfinder"
+      ],
+      "repos": [],
+      "note": "",
+      "count": 1
+    },
+    {
+      "id": "framer-motion",
+      "name": "Motion",
+      "category": "3D 與動畫",
+      "color": null,
+      "works": [
+        "chat-ui-kit"
+      ],
+      "repos": [],
+      "note": "",
+      "count": 1
+    },
+    {
+      "id": "phaser",
+      "name": "Phaser",
+      "category": "3D 與動畫",
+      "color": null,
+      "works": [
+        "pixel-runner"
+      ],
+      "repos": [],
+      "note": "",
+      "count": 1
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright",
+      "category": "測試",
+      "color": null,
+      "works": [
+        "chat-ui-kit"
+      ],
+      "repos": [],
+      "note": "",
+      "count": 1
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "category": "語言",
+      "color": "#3572A5",
+      "works": [],
+      "repos": [
+        {
+          "name": "api-playground",
+          "url": "https://github.com/mouthiiiii"
+        }
+      ],
+      "note": "",
+      "count": 1
+    },
+    {
+      "id": "socketio",
+      "name": "Socket.IO",
+      "category": "網路與資料",
+      "color": null,
+      "works": [
+        "nebula-dashboard"
+      ],
+      "repos": [],
+      "note": "",
+      "count": 1
+    },
+    {
+      "id": "tailwind",
+      "name": "Tailwind CSS",
+      "category": "UI 與樣式",
+      "color": null,
+      "works": [
+        "chat-ui-kit"
+      ],
+      "repos": [],
+      "note": "",
+      "count": 1
+    },
+    {
+      "id": "threejs",
+      "name": "Three.js",
+      "category": "3D 與動畫",
+      "color": null,
+      "works": [
+        "ar-showroom"
+      ],
+      "repos": [],
+      "note": "",
+      "count": 1
+    },
+    {
+      "id": "vueuse",
+      "name": "VueUse",
+      "category": "網路與資料",
+      "color": null,
+      "works": [
+        "weather-glass"
+      ],
+      "repos": [],
+      "note": "",
+      "count": 1
+    },
+    {
+      "id": "zustand",
+      "name": "Zustand",
+      "category": "狀態管理與路由",
+      "color": null,
+      "works": [
+        "habit-tracker"
+      ],
+      "repos": [],
+      "note": "",
+      "count": 1
+    },
+    {
+      "id": "element-ui",
+      "name": "Element UI",
+      "category": "UI 與樣式",
+      "color": null,
+      "works": [],
+      "repos": [],
+      "note": "工作專案",
+      "count": 0
+    },
+    {
+      "id": "mqtt",
+      "name": "MQTT",
+      "category": "網路與資料",
+      "color": null,
+      "works": [],
+      "repos": [],
+      "note": "工作專案（IoT 裝置即時資料）",
+      "count": 0
+    }
+  ]
+}
