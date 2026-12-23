@@ -86,7 +86,9 @@ h1 a { text-decoration: none; }
 .stage-fixed.is-actual { overflow: auto; max-height: 85vh; justify-content: flex-start; }
 .stage-fixed:fullscreen { align-items: center; justify-content: center; padding: 0; background: var(--color-embed-backdrop); }
 .stage-viewport { position: relative; overflow: hidden; flex: none; box-shadow: var(--shadow-stage); border-radius: 8px; }
-.stage-viewport iframe { position: absolute; top: 0; left: 0; border: 0; background: var(--color-embed-bg); transform-origin: 0 0; }
+/* 作品集是深色主題，但嵌入的作品多半只有淺色設計：
+   固定 iframe 為 light，作品裡的 prefers-color-scheme 才不會跟著作品集變成 dark */
+.stage-viewport iframe { position: absolute; top: 0; left: 0; border: 0; background: var(--color-embed-bg); transform-origin: 0 0; color-scheme: light; }
 .stage-info { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-bottom: 8px; color: var(--color-text-muted); font-size: .85rem; }
 .stage-info button { font: inherit; cursor: pointer; color: var(--color-text); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 999px; padding: 3px 12px; }
 
