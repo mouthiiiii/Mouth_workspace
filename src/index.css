@@ -462,3 +462,18 @@ h1 a { text-decoration: none; }
   .xp-year .xp-swap { flex-direction: row; align-items: center; gap: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .xp-swap { animation: none; } }
+
+/* 排除自己的瀏覽時，左下角顯示小標記（只有在你自己的瀏覽器看得到） */
+html[data-notrack] body::after {
+  content: "不計入統計";
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 9999;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--color-text-muted, #aab);
+  background: rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
