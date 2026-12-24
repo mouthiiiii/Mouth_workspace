@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { SHOW_EXPERIENCE } from "../lib/features.js";
 
 // 新增頁面：在 src/app/ 加資料夾和 page.jsx，再到這裡加一筆
 const NAV = [
   { href: "/", label: "首頁" },
   { href: "/works/", label: "作品集" },
-  { href: "/experience/", label: "經歷" },
+  { href: "/experience/", label: "經歷", hidden: !SHOW_EXPERIENCE },
   { href: "/skills/", label: "技術棧" },
 ];
 
@@ -28,7 +29,7 @@ export default function Sidebar({ owner }) {
       </Link>
 
       <nav className="sidebar-nav" aria-label="主選單">
-        {NAV.map((item) => {
+        {NAV.filter((item) => !item.hidden).map((item) => {
           const active = isActive(pathname, item.href);
           return (
             <Link
