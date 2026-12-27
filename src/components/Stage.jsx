@@ -26,7 +26,9 @@ const Stage = forwardRef(function Stage({ src, title, size: customSize }, ref) {
     const measure = () => {
       const el = box.current;
       const isFull = document.fullscreenElement === el;
-      const pad = isFull ? 0 : 32; // .stage-fixed 的上下左右 padding
+      // .stage-fixed 的左右 padding（手機版比較小，直接讀 CSS）
+      const cs = getComputedStyle(el);
+      const pad = isFull ? 0 : parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
       setAvail({
         w: el.clientWidth - pad,
         // 一般模式最多佔畫面高度 80%，全螢幕時用滿整個螢幕

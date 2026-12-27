@@ -13,6 +13,11 @@ export default function SkillMap({ skills, works }) {
   const [selected, setSelected] = useState(null);
   const [view, setView] = useState("chart"); // chart：泡泡圖；list：分類列表（也是圖表的文字版）
 
+  // 手機螢幕太窄，泡泡圖的字會小到看不清楚 → 預設改用列表（仍可切回圖表）
+  useEffect(() => {
+    if (window.matchMedia("(max-width: 640px)").matches) setView("list");
+  }, []);
+
   useEffect(() => {
     const id = new URLSearchParams(location.search).get("tech");
     if (id && techs.some((t) => t.id === id)) setSelected(id);
