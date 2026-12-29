@@ -25,7 +25,7 @@
 
 ```json
 {
-  "BreezeOnline": { "width": 1080, "height": 1920 }
+  "mall-guide-kiosk": { "width": 1080, "height": 1920 }
 }
 ```
 
