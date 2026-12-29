@@ -9,7 +9,7 @@
 3. 填好 **Description**（作品說明）。有線上 demo 的話，把網址填在 **Website**。
 4. 其他 topic 會變成作品集的分類，例如 `design`、`game`、`web`。
 5. 加上 `featured` topic 的作品會排在最前面，並標示「精選」。
-6. 想換預覽圖：到 repo 的 **Settings → General → Social preview** 上傳圖片（建議 1280×640）。
+6. 封面：在作品 repo 的根目錄放一張 `cover.png`（也可以用 `cover.jpg`、`cover.webp`，建議 1280×640），作品集會自動抓來用。沒有放的話，會用 repo 的 **Settings → General → Social preview**。
 
 ## 嵌入試玩
 

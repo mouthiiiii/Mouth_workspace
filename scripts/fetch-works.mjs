@@ -47,6 +47,7 @@ query($login: String!, $after: String) {
         languages(first: 10, orderBy: {field: SIZE, direction: DESC}) { edges { size node { name color } } }
         packageJson: object(expression: "HEAD:package.json") { ... on Blob { text } }
         workflows: object(expression: "HEAD:.github/workflows") { ... on Tree { entries { name } } }
+        root: object(expression: "HEAD:") { ... on Tree { entries { name oid type } } }
         repositoryTopics(first: 20) { nodes { topic { name } } }
       }
     }
@@ -62,6 +63,17 @@ async function gql(variables) {
   const json = await res.json();
   if (!res.ok || json.errors) throw new Error(JSON.stringify(json.errors || json));
   return json.data.repositoryOwner;
+}
+
+// 封面：作品 repo 根目錄的 cover.png（也可以是 jpg／webp），沒有就用 repo 的 Social preview。
+// 網址帶檔案的版本碼，換圖後瀏覽器才不會繼續顯示舊圖。
+const COVER_NAMES = ["cover.png", "cover.jpg", "cover.jpeg", "cover.webp"];
+function coverUrl(login, repo) {
+  const files = repo.root?.entries?.filter((e) => e.type === "blob") ?? [];
+  const file = COVER_NAMES.map((n) => files.find((e) => e.name.toLowerCase() === n)).find(Boolean);
+  return file
+    ? `https://raw.githubusercontent.com/${login}/${repo.name}/HEAD/${file.name}?v=${file.oid.slice(0, 8)}`
+    : "";
 }
 
 let after = null;
@@ -83,14 +95,15 @@ do {
     }
     const topics = r.repositoryTopics.nodes.map((n) => n.topic.name);
     if (!topics.includes(TOPIC)) continue;
+    const cover = coverUrl(data.login, r);
     works.push({
       name: r.name,
       title: r.name.replace(/[-_]+/g, " "),
       description: r.description || "",
       repo: r.url,
       homepage: r.homepageUrl || "",
-      image: r.openGraphImageUrl,
-      customImage: r.usesCustomOpenGraphImage,
+      image: cover || r.openGraphImageUrl,
+      customImage: Boolean(cover) || r.usesCustomOpenGraphImage,
       language: r.primaryLanguage,
       stars: r.stargazerCount,
       createdAt: r.createdAt,
