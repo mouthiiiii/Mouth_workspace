@@ -7,5 +7,10 @@
   "GameBox": {
     "width": 1080,
     "height": 1920
+  },
+  "coop-hunt": {
+    "title": "一起打怪",
+    "width": 1280,
+    "height": 720
   }
 }
