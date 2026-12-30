@@ -64,6 +64,7 @@
 
     { "id": "axios", "name": "Axios", "category": "網路與資料", "match": ["axios"] },
     { "id": "socketio", "name": "Socket.IO", "category": "網路與資料", "match": ["socket.io-client", "socket.io"] },
+    { "id": "websocket", "name": "WebSocket", "category": "網路與資料", "match": ["ws", "isomorphic-ws", "reconnecting-websocket", "@fastify/websocket"] },
     { "id": "mqtt", "name": "MQTT", "category": "網路與資料", "match": ["mqtt"] },
     { "id": "graphql", "name": "GraphQL", "category": "網路與資料", "match": ["graphql", "@apollo/client"] },
     { "id": "tanstack-query", "name": "TanStack Query", "category": "網路與資料", "match": ["@tanstack/vue-query", "@tanstack/react-query"] },
@@ -76,7 +77,7 @@
     { "id": "playwright", "name": "Playwright", "category": "測試", "match": ["@playwright/test", "playwright"] },
     { "id": "cypress", "name": "Cypress", "category": "測試", "match": ["cypress"] },
 
-    { "id": "nodejs", "name": "Node.js", "category": "後端與雲端", "match": ["express", "koa", "fastify", "@nestjs/core"] },
+    { "id": "nodejs", "name": "Node.js", "category": "後端與雲端", "match": ["express", "koa", "fastify", "@nestjs/core", "ws", "socket.io"] },
     { "id": "firebase", "name": "Firebase", "category": "後端與雲端", "match": ["firebase"] },
     { "id": "supabase", "name": "Supabase", "category": "後端與雲端", "match": ["@supabase/supabase-js"] },
     { "id": "github-actions", "name": "GitHub Actions", "category": "後端與雲端", "detect": "workflows" },
