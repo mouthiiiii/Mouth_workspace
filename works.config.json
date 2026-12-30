@@ -12,5 +12,13 @@
     "title": "一起打怪",
     "width": 1280,
     "height": 720
+  },
+  "AIoT_YX_Frontstage": {
+    "width": 1080,
+    "height": 1920
+  },
+  "showroom-ai-kiosk": {
+    "width": 1080,
+    "height": 1920
   }
 }
